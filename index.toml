@@ -481,6 +481,10 @@ file = "config/iris.properties"
 hash = "1e268961ae9da29151548e41b576c3c3c4b6537c19d6864793c405548820a76c"
 
 [[files]]
+file = "config/presencefootsteps/userconfig.json"
+hash = "47decc5586fa72b6af1e266a5a7258b6a0f120d032a437e0c78fe896f0e06589"
+
+[[files]]
 file = "config/roughlyenoughitems/config.json5"
 hash = "91b2befef86d7e0fc556590192736ba9bdb38224f20b85a036fccf5809b16c76"
 
@@ -1376,6 +1380,11 @@ metafile = true
 [[files]]
 file = "mods/universal-bone-meal.pw.toml"
 hash = "1afb5e5eeb3bc3697e048f73c6b3d1cf0ffe2311652dd6b2d084f04291c55c06"
+metafile = true
+
+[[files]]
+file = "mods/vertical-slabs-compat.pw.toml"
+hash = "76f13c7f6fd485f25cf2615946d805b362c264190f3aba2ae363715330a16a0f"
 metafile = true
 
 [[files]]

@@ -1,0 +1,13 @@
+name = "Vertical Slabs Compat"
+filename = "v_slab_compat-1.21.1-4.0-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5c4fbcd033492c8a387d9929ec7432c666b6a43c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9484915
+project-id = 724387

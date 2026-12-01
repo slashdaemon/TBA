@@ -44,6 +44,7 @@ A curated NeoForge 1.21.1 modpack (with Create) for The Block Academy CMP, built
 - **Handcrafted** - 250+ furniture pieces (fantasy, steampunk, medieval styles)
 - **Macaw's Suite** - Doors, Windows, Bridges, Roofs, Fences, Trapdoors, Furniture, Lights
 - **Every Compat (Wood Good + Stone Zone)** - Macaw's, Handcrafted, Woodworks, Storage Drawers and Create blocks in the pack's modded woods and stones (about 1,350 blocks; see [docs/every-compat.md](docs/every-compat.md))
+- **Vertical Slabs Compat** - Vertical slabs for the pack's modded slabs (421 blocks; vanilla ones come from Enchanted Vertical Slabs; see [docs/vertical-slabs-compat.md](docs/vertical-slabs-compat.md))
 - **Excessive Building** - 100+ vanilla-style blocks (mosaic wood, vertical stairs), hammer/wrench tools
 - **Adorn** - Furniture (chairs, sofas, tables, shelves, kitchen blocks)
 - **Supplementaries** - Jars, signs, clocks, pulleys, cages, and 100+ decorative/utility items

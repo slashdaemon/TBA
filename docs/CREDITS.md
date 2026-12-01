@@ -129,6 +129,7 @@ Many mod creators accept donations to support their work. Consider supporting yo
 | [Sooty Chimneys](https://www.curseforge.com/minecraft/mc-mods/sooty-chimneys) | Kir_Antipov | 1.3.5 | - |
 | [Supplementaries](https://www.curseforge.com/minecraft/mc-mods/supplementaries) | MehVahdJukaar | 4.0.2 | - |
 | [Underlay](https://www.curseforge.com/minecraft/mc-mods/underlay) | Kir_Antipov | 1.0.5 | - |
+| [Vertical Slabs Compat](https://www.curseforge.com/minecraft/mc-mods/vertical-slabs-compat) | MehVahdJukaar | 4.0 | - |
 | [wind chimes](https://modrinth.com/mod/windchime) | NightEpiphany0401 | 1.2.0 | - |
 | [Woodworks](https://www.curseforge.com/minecraft/mc-mods/woodworks) | TeamAbnormals, bageldotjpg | 4.0.2 | - |
 | [Reconnectible Chains](https://modrinth.com/project/reconnectible-chains) | evanbones | 2.5.1 | [Donate](https://ko-fi.com/evanbones) |

@@ -1,0 +1,13 @@
+{
+ "t": 1796157752.889462,
+ "avail_mb": 7306,
+ "server": {
+  "heap_total_mb": 2948,
+  "heap_used_mb": 1662,
+  "metaspace_mb": 268,
+  "raw": "",
+  "private_mb": 3705,
+  "ws_mb": 3621,
+  "pid": 40380
+ }
+}

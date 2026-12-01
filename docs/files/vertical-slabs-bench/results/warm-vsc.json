@@ -1,0 +1,9 @@
+{
+ "wall_s": 52.2,
+ "log_first": "[01Dec2026 12:23:20.155]",
+ "log_done": "[01Dec2026 12:24:05.780]",
+ "modernfix": [
+  "[01Dec2026 12:24:03.097] [main/WARN] [ModernFix/]: Initial datapack load took 22.96 s",
+  "[01Dec2026 12:24:06.669] [Server thread/WARN] [ModernFix/]: Dedicated server took 47.899 seconds to load"
+ ]
+}
