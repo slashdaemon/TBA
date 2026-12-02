@@ -21,6 +21,12 @@ version or needs a fresh world; a major release changes the loader or starts a n
   Note: a pack update resets this file, so your own setting returns to 15% after each update until we
   stop shipping it.
 
+### Fixed
+- **Server backups work again.** Advanced Backups' size cap (5 GB) was smaller than one world backup
+  (21 GB), so after each backup its clean-up step crashed and the mod refused every later backup
+  until the next restart. The cap is now 50 GB, room for two full backups. Server only; nothing
+  changes for players.
+
 
 
 ### Added

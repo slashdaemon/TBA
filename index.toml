@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/AdvancedBackups.properties"
-hash = "28b1af7e1ccd9695166ec1df33e0d08c1ec078e6e186e0b2e8c0228fe9e10acf"
+hash = "a6c761c5b895d080e287ef54e728933b95e3ab4268275b5b7ec251cbfec2decc"
 
 [[files]]
 file = "config/DistantHorizons.toml"
