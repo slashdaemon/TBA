@@ -13,6 +13,7 @@ Usage:
 import paramiko
 import os
 import sys
+import fnmatch
 import json
 import urllib.request
 from datetime import datetime
@@ -71,6 +72,13 @@ PTERODACTYL_SERVER_ID = os.environ.get("PTERODACTYL_SERVER_ID", "")
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_DIR = os.path.join(SCRIPT_DIR, "config")
 LOCALSERVER_DIR = os.path.join(SCRIPT_DIR, "..", "LocalServer")
+
+# Jars that live in production's mods/ outside the pack: the stale-mod clean-up in update-pack
+# must leave them alone. SoulCraft Light (the "lena" bot) is deployed by hand from
+# ~/.deploy/tba/mods/; TBA 2.0.15's update deleted it before this list existed.
+PROD_EXTRA_MODS = {
+    "soulcraft-*-neoforge-light.jar": "SoulCraft Light, server-only, deployed by hand (not in the pack)",
+}
 
 
 class RichProgressTracker:
@@ -929,7 +937,11 @@ def clean_stale_mods_production(sftp, expected_mods):
         server_jars = [f for f in server_mods if f.endswith('.jar')]
 
         # Find stale mods
-        stale_mods = [jar for jar in server_jars if jar not in expected_mods]
+        kept = [jar for jar in server_jars if jar not in expected_mods
+                and any(fnmatch.fnmatch(jar, g) for g in PROD_EXTRA_MODS)]
+        for jar in kept:
+            console.print(f"[dim]  Keeping {jar} (PROD_EXTRA_MODS)[/dim]")
+        stale_mods = [jar for jar in server_jars if jar not in expected_mods and jar not in kept]
 
         if not stale_mods:
             console.print("[dim]  No stale mods found[/dim]")
