@@ -17,6 +17,7 @@ Usage:
     python scripts/build-variants.py --platform windows    # one platform (per-OS StreamCraft only)
     python scripts/build-variants.py --version 1.0.4       # override pack.toml
     python scripts/build-variants.py --streamcraft 0.38.1+mc1.21.1-neoforge
+    python scripts/build-variants.py --stores modrinth     # .mrpack only (StreamCraft not on CurseForge yet)
 """
 
 from __future__ import annotations
@@ -268,6 +269,19 @@ STREAMCRAFT_REGISTRY: dict[str, dict[str, StreamCraftFile]] = {
             mr_sha512="00fd42b5c180e7eb197f67f0dde8d56f46d2e08273cc7a92d2008dea6294c8334aed624225d34f4c5c23e4b232f3762d9aa26558ae4774be5845bb12256d106c",
         ),
     },
+    # 0.43.0 (TBA 2.0.15): on Modrinth only so far. CurseForge has not approved the 1.21.1 NeoForge
+    # file, so TBA builds with --stores modrinth. When CurseForge approves it, add cf_file_id (and its
+    # filename/sha1 if the CurseForge jar differs) and build the .zip. No 0.39.0 entry: it never
+    # cleared CurseForge and TBA went from 0.38.1 straight to 0.43.0.
+    "0.43.0+mc1.21.1-neoforge": {
+        UNIVERSAL: StreamCraftFile(
+            filename="streamcraft-0.43.0+mc1.21.1-neoforge.jar",
+            sha1="5a199f19305cf4641efe67af93d2f891d58e5229",
+            mr_url=f"{MR_SC_BASE}/QW8ZaezH/streamcraft-0.43.0%2Bmc1.21.1-neoforge.jar",
+            mr_filename="streamcraft-0.43.0+mc1.21.1-neoforge.jar",
+            mr_sha512="d28bfe38366327151af325d234569246d48f04c822b3dd0e5f0d676c5265d750e4c9220d23bd889a20301f2569e810e592534a7f1bab328cbd5f6031af914ff4",
+        ),
+    },
 }
 
 
@@ -416,11 +430,14 @@ def export_for_store(store: str) -> None:
         run([str(PACKWIZ), "refresh"])
 
 
+STORE_EXT = {"modrinth": "mrpack", "curseforge": "zip"}
+
+
 def suffix_for(platform: str) -> str:
     return "" if platform in ("windows", UNIVERSAL) else f"-{platform}"
 
 
-def build_one(platform: str, pack_version: str, sc_version: str) -> None:
+def build_one(platform: str, pack_version: str, sc_version: str, stores: list[str]) -> None:
     if platform not in STREAMCRAFT_REGISTRY[sc_version]:
         raise RuntimeError(
             f"StreamCraft {sc_version} has no '{platform}' variant in the registry. "
@@ -431,22 +448,15 @@ def build_one(platform: str, pack_version: str, sc_version: str) -> None:
     sc_file = STREAMCRAFT_REGISTRY[sc_version][platform]
 
     print(f"\n=== Building {platform} (StreamCraft {sc_file.filename}) ===")
-    write_streamcraft_toml(sc_file, "modrinth")
-    export_for_store("modrinth")
-    write_streamcraft_toml(sc_file, "curseforge")
-    export_for_store("curseforge")
-
-    # Packwiz writes <pack-name>-<version>.{mrpack,zip} to repo root.
-    src_mrpack = REPO_ROOT / f"TBA-{pack_version}.mrpack"
-    src_zip = REPO_ROOT / f"TBA-{pack_version}.zip"
-    dst_mrpack = DIST / f"TBA-{pack_version}{suffix}.mrpack"
-    dst_zip = DIST / f"TBA-{pack_version}{suffix}.zip"
-
     DIST.mkdir(exist_ok=True)
-    shutil.move(str(src_mrpack), str(dst_mrpack))
-    shutil.move(str(src_zip), str(dst_zip))
-    print(f"  -> {dst_mrpack.name}")
-    print(f"  -> {dst_zip.name}")
+    for store in stores:
+        write_streamcraft_toml(sc_file, store)
+        export_for_store(store)
+        # Packwiz writes <pack-name>-<version>.<ext> to repo root.
+        ext = STORE_EXT[store]
+        dst = DIST / f"TBA-{pack_version}{suffix}.{ext}"
+        shutil.move(str(REPO_ROOT / f"TBA-{pack_version}.{ext}"), str(dst))
+        print(f"  -> {dst.name}")
 
 
 def main() -> int:
@@ -465,7 +475,15 @@ def main() -> int:
         help="StreamCraft registry key (e.g., '0.7.26+mc1.21.1'). "
              "Default: infer from current mods/streamcraft-live.pw.toml.",
     )
+    parser.add_argument(
+        "--stores",
+        choices=["both", "modrinth"],
+        default="both",
+        help="'modrinth' builds only the .mrpack (Modrinth, Prism, the server), for a StreamCraft "
+             "version CurseForge has not approved yet. Default: both.",
+    )
     args = parser.parse_args()
+    stores = ["modrinth", "curseforge"] if args.stores == "both" else ["modrinth"]
 
     if not PACKWIZ.exists():
         print(f"error: {PACKWIZ} not found", file=sys.stderr)
@@ -490,6 +508,14 @@ def main() -> int:
         platforms = [UNIVERSAL]
     else:
         platforms = [args.platform] if args.platform else PLATFORMS
+    if "curseforge" in stores:
+        no_cf = [p for p in platforms if p in STREAMCRAFT_REGISTRY[sc_version]
+                 and STREAMCRAFT_REGISTRY[sc_version][p].cf_file_id is None]
+        if no_cf:
+            print(f"error: StreamCraft {sc_version} has no CurseForge file ({', '.join(no_cf)}): "
+                  "CurseForge hasn't approved it, so the .zip would bundle the jar. "
+                  "Build with --stores modrinth.", file=sys.stderr)
+            return 1
     # Skip platforms missing from this StreamCraft version's registry, with a warning.
     available = []
     for p in platforms:
@@ -504,6 +530,7 @@ def main() -> int:
     print(f"Pack version:       {pack_version}")
     print(f"StreamCraft:        {sc_version}")
     print(f"Platforms to build: {', '.join(available)}")
+    print(f"Stores:             {', '.join(stores)}")
 
     check_layers()
     if platforms == [UNIVERSAL]:
@@ -518,7 +545,7 @@ def main() -> int:
     original_toml = STREAMCRAFT_TOML.read_text(encoding="utf-8")
     try:
         for platform in available:
-            build_one(platform, pack_version, sc_version)
+            build_one(platform, pack_version, sc_version, stores)
     finally:
         STREAMCRAFT_TOML.write_text(original_toml, encoding="utf-8")
         run([str(PACKWIZ), "refresh"])
@@ -526,7 +553,7 @@ def main() -> int:
 
     # Store-compliance gate over everything just built.
     built = [DIST / f"TBA-{pack_version}{suffix_for(p)}.{ext}"
-             for p in available for ext in ("mrpack", "zip")]
+             for p in available for ext in (STORE_EXT[s] for s in stores)]
     gate = subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "audit-artifacts.py"),
                            *map(str, built)], cwd=REPO_ROOT)
     if gate.returncode != 0:

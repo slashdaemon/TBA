@@ -2,11 +2,11 @@
   <img src="tba_banner.png" alt="TBA Logo" width="100%">
 </p>
 
-# TBA (TheBlock.Academy) v2.0.13
+# TBA (TheBlock.Academy) v2.0.15
 
 A curated NeoForge 1.21.1 modpack (with Create) for The Block Academy CMP, built with [Packwiz](https://packwiz.infra.link/) for easy version control and distribution.
 
-**183 mods total** — see [Mod Distribution](#mod-distribution) for details.
+**185 mods total** — see [Mod Distribution](#mod-distribution) for details.
 
 ## Features
 
@@ -318,6 +318,9 @@ The modpack has two exports for different purposes:
 |--------|--------|-----|
 | `TBA-X.Y.Z.zip` | CurseForge | CurseForge App users |
 | `TBA-X.Y.Z.mrpack` | Modrinth | Prism Launcher + Server |
+
+2.0.15 ships the `.mrpack` only, until CurseForge approves StreamCraft 0.43.0; CurseForge-app
+players use Prism or the Modrinth app meanwhile.
 
 Since 2.0.12 one file of each works on every OS: StreamCraft's universal jar carries the Windows,
 Linux and Apple Silicon natives. Releases 2.0.11 and older came in four platform variants

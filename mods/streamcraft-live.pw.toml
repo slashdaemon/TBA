@@ -1,13 +1,8 @@
 name = "StreamCraft Live"
-filename = "streamcraft-0.38.1-mc1.21.1-neoforge-cf.jar"
+filename = "streamcraft-0.43.0+mc1.21.1-neoforge.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "99039fe0f1b58f1f3ea8b7716661dbd9474daab0"
-mode = "metadata:curseforge"
-
-[update]
-[update.curseforge]
-file-id = 9719364
-project-id = 1451729
+url = "https://cdn.modrinth.com/data/UUUunIAe/versions/QW8ZaezH/streamcraft-0.43.0%2Bmc1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "d28bfe38366327151af325d234569246d48f04c822b3dd0e5f0d676c5265d750e4c9220d23bd889a20301f2569e810e592534a7f1bab328cbd5f6031af914ff4"
