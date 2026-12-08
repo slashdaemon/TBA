@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="tba_banner.png" alt="TBA Logo" width="100%">
+  <img src="tba_banner.png" alt="The Block Academy: TBA 2, a creative building modpack for NeoForge 1.21.1 with Create" width="100%">
 </p>
 
 # TBA (TheBlock.Academy) v2.0.15
