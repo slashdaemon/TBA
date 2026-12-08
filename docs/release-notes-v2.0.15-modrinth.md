@@ -1,5 +1,7 @@
-**First TBA 2.x on Modrinth.** 2.0 moved the pack from Fabric to NeoForge 1.21.1 so it could include
-Create. If you're on TBA 1.x, make a **new instance** instead of updating: Fabric worlds, configs and mod
+**TBA 2 is here, and this is its first release on Modrinth.** We moved the pack from Fabric to
+NeoForge 1.21.1 so it could include Create: trains, contraptions, copycat blocks and much more.
+
+**Coming from TBA 1.x?** Make a **new instance** instead of updating: Fabric worlds, configs and mod
 data don't carry over. Give the instance at least 6 GB of RAM (8 GB recommended).
 
 **Playing on The Block Academy server?** The server runs 2.0.15. StreamCraft 0.43.0 and older versions

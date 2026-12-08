@@ -2,9 +2,13 @@
 
 ***
 
-TBA is a curated **NeoForge 1.21.1** modpack with **Create**, made for a creative multiplayer (CMP) server: build anything, no grinding. It works just as well in single player. 185 mods, one download for Windows, Apple Silicon Macs and Linux.
+## 🎉 TBA 2 is here: now on NeoForge, with Create
 
-> **Coming from TBA 1.x?** 2.0 moved from Fabric to NeoForge so the pack could include Create. Make a **new instance** for 2.x rather than updating a 1.x one: Fabric worlds, configs and mod data don't carry over.
+TBA 2 is the biggest update the pack has had. We moved from Fabric to **NeoForge 1.21.1** so the pack could include **Create**, and rebuilt it around that: trains, contraptions, copycat blocks, StreamCraft cameras that ride along on moving machines, and over 1,700 new decorative blocks that match materials across mods.
+
+TBA is a curated modpack made for a creative multiplayer (CMP) server: build anything, no grinding. It works just as well in single player. 185 mods, one download for Windows, Apple Silicon Macs and Linux.
+
+> **Coming from TBA 1.x?** Make a **new instance** for TBA 2 rather than updating a 1.x one: Fabric worlds, configs and mod data don't carry over.
 
 ***
 
