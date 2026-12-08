@@ -12,7 +12,7 @@ Re-run after each release that changes the pack, then commit the JSON in thebloc
 """
 from __future__ import annotations
 
-import argparse, json, re, sys, tomllib, urllib.parse, urllib.request
+import argparse, json, re, sys, tomllib, urllib.parse, urllib.request, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,9 +84,19 @@ def pack_entries() -> list[dict]:
             mr = ROOT / "scripts" / "mr-sources" / d / p.name
             if not mr_id and mr.exists():
                 mr_id = tomllib.loads(mr.read_text(encoding="utf-8")).get("update", {}).get("modrinth", {}).get("mod-id")
+            if not mr_id:  # a direct Modrinth CDN URL (StreamCraft while CurseForge reviews it) names the project
+                m = re.match(r"https://cdn\.modrinth\.com/data/([A-Za-z0-9]+)/", t.get("download", {}).get("url", ""))
+                mr_id = m.group(1) if m else None
             out.append({"key": p.name[:-len(".pw.toml")], "dir": d, "name": t["name"],
                         "side": t.get("side", "both"),
                         "cf_id": upd.get("curseforge", {}).get("project-id"), "mr_id": mr_id})
+    # Jars bundled as raw files (no .pw.toml, e.g. Font Hinting Guard): named from their mods.toml.
+    for jar in sorted((ROOT / "mods").glob("*.jar")):
+        with zipfile.ZipFile(jar) as z:
+            meta = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+        mod = meta["mods"][0]
+        out.append({"key": mod["modId"], "dir": "mods", "name": mod.get("displayName", mod["modId"]),
+                    "side": "both", "cf_id": None, "mr_id": None})
     return out
 
 
