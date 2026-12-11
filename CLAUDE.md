@@ -24,7 +24,7 @@ TBA (TheBlock.Academy) is a NeoForge 1.21.1 modpack (Fabric through 1.0.7; 2.0.0
 # Build + publish a release (multi-platform — see Deployment Workflow)
 python scripts/build-variants.py                              # Build TBA-X.Y.Z.{mrpack,zip} → dist/ (one pack for every OS since 2.0.12)
 python scripts/publish-modrinth.py   --version X.Y.Z --changelog-file docs/release-notes-vX.Y.Z.md
-python scripts/publish-curseforge.py --version X.Y.Z --changelog-file docs/release-notes-vX.Y.Z.md
+# CurseForge: never from this PC; dispatch the hosted workflow (below), dry_run=true first
 # Add --dry-run to either publish script to preview metadata without uploading.
 
 # Server management (requires .env with credentials)
@@ -58,7 +58,8 @@ git add -A && git commit -m "vX.Y.Z - description" && git push
 # 5. GitHub release (2 files) + store publish
 gh release create vX.Y.Z dist/TBA-X.Y.Z.mrpack dist/TBA-X.Y.Z.zip --title "vX.Y.Z" --notes "changelog"
 python scripts/publish-modrinth.py   --version X.Y.Z --changelog-file docs/release-notes-vX.Y.Z.md
-python scripts/publish-curseforge.py --version X.Y.Z --changelog-file docs/release-notes-vX.Y.Z.md
+gh workflow run publish-curseforge.yml --repo slashdaemon/TBA -f version=X.Y.Z \
+    -f changelog=docs/release-notes-vX.Y.Z.md -f dry_run=true    # then dry_run=false
 
 # 6. Update server (LocalServer first, then production ONLY with explicit owner approval)
 python server-config.py update-pack X.Y.Z       # LocalServer (the default)
@@ -67,6 +68,8 @@ python server-config.py update-pack X.Y.Z -p    # Production
 # 7. Restart server
 python server-config.py restart
 ```
+
+**CurseForge uploads run only in GitHub Actions on a GitHub-hosted runner** (`.github/workflows/publish-curseforge.yml`, owner's rule 2026-12-07 for every repo): never `publish-curseforge.py` from this PC or a fleet node. The workflow takes `TBA-X.Y.Z.zip` from the GitHub release (create it first), needs the `CURSEFORGE_TOKEN` repo secret, and the script re-runs the artifact gate before uploading. A real run can't tell whether CurseForge already has the file: check the dashboard before any retry. `.github/` is in `.packwizignore`; keep it there, or packwiz ships the workflow inside the pack.
 
 **⚠️ Never skip `update-pack`** - the server will fail without the updated hash in `modpack-info.json`. Without `-p` it only updates LocalServer.
 

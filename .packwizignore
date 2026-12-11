@@ -11,6 +11,9 @@ dist/
 # Build scripts (not part of the pack itself)
 scripts/
 
+# GitHub Actions workflows (repo tooling, not part of the pack)
+.github/
+
 # mrpack4server deployment files
 mrpack4server*.jar
 local.mrpack

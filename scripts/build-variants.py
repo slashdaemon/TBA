@@ -269,6 +269,18 @@ STREAMCRAFT_REGISTRY: dict[str, dict[str, StreamCraftFile]] = {
             mr_sha512="00fd42b5c180e7eb197f67f0dde8d56f46d2e08273cc7a92d2008dea6294c8334aed624225d34f4c5c23e4b232f3762d9aa26558ae4774be5845bb12256d106c",
         ),
     },
+    # 0.43.1 (TBA 2.0.16): on both stores. CurseForge stores the jar as streamcraft-0.43.1-mc1.21.1-
+    # neoforge.jar (it turns "+" into "-"); same bytes as Modrinth's (sha1 checked 2026-12-10).
+    "0.43.1+mc1.21.1-neoforge": {
+        UNIVERSAL: StreamCraftFile(
+            filename="streamcraft-0.43.1-mc1.21.1-neoforge.jar",
+            sha1="49205bcc53bb384307ffeace941f580d316d4818",
+            cf_file_id=10204265,
+            mr_url=f"{MR_SC_BASE}/RZnzVE3x/streamcraft-0.43.1%2Bmc1.21.1-neoforge.jar",
+            mr_filename="streamcraft-0.43.1+mc1.21.1-neoforge.jar",
+            mr_sha512="846b2053f2056e56f691e8ce0db83c12b4c79a7d4cf6aee5e2510c805c4540a97d8eccd62da00ebeac087f9073e48b815372591fbeac9ef4eb144786037d24fc",
+        ),
+    },
     # 0.43.0 (TBA 2.0.15): on Modrinth only so far. CurseForge has not approved the 1.21.1 NeoForge
     # file, so TBA builds with --stores modrinth. When CurseForge approves it, add cf_file_id (and its
     # filename/sha1 if the CurseForge jar differs) and build the .zip. No 0.39.0 entry: it never

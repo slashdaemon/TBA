@@ -1,0 +1,72 @@
+name: Publish CurseForge
+
+# Uploads TBA-<version>.zip to the TBA modpack project on CurseForge (scripts/publish-curseforge.py)
+# from a GITHUB-HOSTED runner. Owner's rule (2026-12-07, every repo that uploads to CurseForge): never
+# upload to CurseForge from the home connection, not this PC, not archbox or any other node. The
+# ~1 MB/s home uplink has cost StreamCraft releases their files on CurseForge.
+#
+# The .zip comes from the v<version> GitHub release, so the release must exist with the exact file
+# that passed the artifact gate. The script re-runs scripts/audit-artifacts.py on it before uploading
+# and refuses on a failure. The scripts and the notes file come from the dispatched branch (main);
+# the notes must be the owner-approved text.
+#
+# Never upload a .zip CurseForge already has: CurseForge's API has no "find existing file" lookup, so
+# a second real run double-uploads. If a run fails after the upload, check the dashboard before any
+# retry. Errors are never discarded: the job log keeps every line the script prints.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "TBA version; the v<version> GitHub release must hold TBA-<version>.zip"
+        required: true
+      changelog:
+        description: "Release notes file in the repo (the approved CurseForge changelog)"
+        required: true
+      release_type:
+        description: "CurseForge release type"
+        type: choice
+        options: [release, beta, alpha]
+        default: release
+      dry_run:
+        description: "Print CurseForge metadata only (no upload)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: publish-curseforge
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest   # never a self-hosted or fleet runner: see the header
+    timeout-minutes: 20
+    env:
+      V: ${{ inputs.version }}
+      NOTES: ${{ inputs.changelog }}
+      RTYPE: ${{ inputs.release_type }}
+      DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the upload script's packages
+        run: python -m pip install --disable-pip-version-check requests markdown
+
+      - name: Download the pack from the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          gh release download "v$V" --repo "$GITHUB_REPOSITORY" --pattern "TBA-$V.zip" --dir dist
+          ls -l dist
+
+      - name: Publish (the script runs the artifact gate first)
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: python scripts/publish-curseforge.py --version "$V" --changelog-file "$NOTES" --type "$RTYPE" $DRY
