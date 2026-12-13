@@ -149,10 +149,11 @@ A curated NeoForge 1.21.1 modpack (with Create) for The Block Academy CMP, built
 - **Discord bridge** - Chat ↔ server, player events, and `/register` whitelist run via slashAI (`@DeanBot` client) + the theblockacademy backend; not a mod in this pack
 
 ### Bundled Shaders
-- **BSL v10.0** - High visual quality (works on macOS)
-- **Complementary Reimagined r5.6.1** - Vanilla-enhanced aesthetic with "Potato" to "Ultra" presets
-- **Photon v1.2a** - Gameplay-focused with semi-realistic style and colored lighting
-- **Solas Shader v3.1c** - Fantasy stylized with colored lighting and fancy visuals
+- **BSL v10.1.1** - High visual quality (works on macOS)
+- **Complementary Reimagined r5.10.1** - Vanilla-enhanced aesthetic with "Potato" to "Ultra" presets
+- **Complementary Unbound r5.10.1** - Complementary's more stylized, dramatic sibling
+- **Photon v1.4** - Gameplay-focused with semi-realistic style and colored lighting
+- **Solas Shader v3.9** - Fantasy stylized with colored lighting and fancy visuals
 - **Eclipse** - Bright, colorful shader by gamerbenyt
 
 ### Default Settings
@@ -241,11 +242,8 @@ TBA/
 ├── options.txt               # Default game options
 ├── mods/                     # Mod metadata files (.pw.toml)
 ├── config/                   # Mod configurations
-│   └── iris.properties       # Shader settings (BSL enabled)
-├── shaderpacks/              # Bundled shaders
-│   ├── BSL_v10.0.zip
-│   ├── ComplementaryReimagined_r5.6.1.zip
-│   └── Solas_Shader_v3.1c.zip
+│   └── iris.properties       # Shader settings (Solas preselected, shaders off)
+├── shaderpacks/              # Shader metafiles (.pw.toml): BSL, Complementary x2, Photon, Solas, Eclipse
 ├── journeymap/config/6.0/    # JourneyMap config (minimap hidden)
 └── docs/
     ├── CREDITS.md            # Mod creators and donation links

@@ -299,6 +299,7 @@ Many mod creators accept donations to support their work. Consider supporting yo
 |--------|-----------|--------|
 | BSL Shaders | CaptTatsu | [Patreon](https://www.patreon.com/capttatsu) |
 | Complementary Reimagined | EminGT | [Patreon](https://www.patreon.com/emingt) |
+| Complementary Unbound | EminGT | [Patreon](https://www.patreon.com/emingt) |
 | Photon | sixthsurge | [Ko-fi](https://ko-fi.com/sixthsurge) |
 | Solas Shader | septonious | [Boosty](https://boosty.to/septonious) |
 | [Eclipse](https://www.curseforge.com/minecraft/shaders/eclipse) | gamerbenyt | - |

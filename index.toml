@@ -478,7 +478,7 @@ hash = "fbd08cbb8fbc7606ccbec8ab7e084678ee433051c5329dad365a50cc0ba506c3"
 
 [[files]]
 file = "config/iris.properties"
-hash = "1e268961ae9da29151548e41b576c3c3c4b6537c19d6864793c405548820a76c"
+hash = "f193c65c919a2f4b16e5296ba137ab398fa8a552c81c74d92531d68f82e17378"
 
 [[files]]
 file = "config/presencefootsteps/userconfig.json"
@@ -1506,28 +1506,18 @@ file = "servers.dat"
 hash = "9568e02cb11ba1359585e8c755bfbbfb8d263e756531de9f5a3bc8643de501f9"
 
 [[files]]
-file = "shaderpacks/alpha-piscium.pw.toml"
-hash = "6fcfe06a92f84858c2c206b6722dd58f7aed4478b4f0b6a2e8e71d78e8f34f26"
-metafile = true
-
-[[files]]
-file = "shaderpacks/artshade.pw.toml"
-hash = "7d94f6cb98a1f1d177400907b0c4cb2a585977fee4c9f4cd735b2caf9244a79e"
-metafile = true
-
-[[files]]
 file = "shaderpacks/bsl-shaders.pw.toml"
-hash = "8a3236628ee31b091f6e58d518ebff476a6abc02835f3e3b3fce62f62bbed415"
+hash = "b34a8fe09536b089aaab8f625bda116047271e3cb44a7c9f5c2eea7aaadc4f30"
 metafile = true
 
 [[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"
-hash = "7513bf8234406adf6dc90f9ba76a83929cfa154971489f76a392508c2f846dcc"
+hash = "9f6038c878121e4c49ccc1494c3f8e9f999614e089207263c9920ce5bb94cc1b"
 metafile = true
 
 [[files]]
 file = "shaderpacks/complementary-unbound.pw.toml"
-hash = "8f8677c6304647ab640f6bf06b7748d1fc5d496b56ea661e31b4d6be899178ac"
+hash = "aac46be3bcf68c96a60f274e389be639af700d66ebf32d2b2b931c5287ddc9cd"
 metafile = true
 
 [[files]]
@@ -1536,31 +1526,11 @@ hash = "5381952b05253da52a1ba916f5e512386ee85462ced095d123eefcfa757869fc"
 metafile = true
 
 [[files]]
-file = "shaderpacks/i-like-vanilla.pw.toml"
-hash = "48c08db0619a6acef520439c96e96240d4920a07b93d8355678aded35f4417fb"
-metafile = true
-
-[[files]]
-file = "shaderpacks/mello.pw.toml"
-hash = "30895a94dce6afb67205edb4827c9990c94b13116687c721d1c25ca24e754797"
-metafile = true
-
-[[files]]
-file = "shaderpacks/miniature-shader.pw.toml"
-hash = "966675ebbab3b38bb902387c99c547840836d58332e93e320dcef22745648d61"
-metafile = true
-
-[[files]]
-file = "shaderpacks/modern-psx-shaders.pw.toml"
-hash = "dfe3ac99ea637eac700b3ac5f012597ce4e49fcbd53f61d3e30d987580fdcf3e"
-metafile = true
-
-[[files]]
 file = "shaderpacks/photon-shader.pw.toml"
-hash = "3b1418914b05b2ce2e7bcfd33b9f406348fd3082f4e7f3ae2e3de12002d55228"
+hash = "1a2d845a21b60d401e0ffde258eedba2c3a060be9625ae5df6ea847b732dd68e"
 metafile = true
 
 [[files]]
 file = "shaderpacks/solas-shader.pw.toml"
-hash = "66e99abed12b7e4756613259b4d8fd163e3df839d08cd0977ca8f39a72b61c59"
+hash = "f8b3abc5b425f9c1fb1cdeb81e5119ae20212239d2bf20848d89e99cb5a61973"
 metafile = true

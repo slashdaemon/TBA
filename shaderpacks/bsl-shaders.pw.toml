@@ -1,13 +1,13 @@
 name = "BSL Shaders"
-filename = "BSL_v10.0.zip"
+filename = "BSL_v10.1.1.zip"
 side = "client"
 
 [download]
 hash-format = "sha1"
-hash = "82eb9981a31a4753bb5022b5f64d5ec4f6a27071"
+hash = "6975d0161f22a5f6abf01a51fd9eedbd50c96cc3"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 6514910
+file-id = 7588844
 project-id = 322506

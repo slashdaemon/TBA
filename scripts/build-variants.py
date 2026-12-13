@@ -386,7 +386,6 @@ CF_SOURCES = REPO_ROOT / "scripts" / "cf-sources"
 MR_SOURCES = REPO_ROOT / "scripts" / "mr-sources"
 CF_EXCLUDED = {
     "resourcepacks/unobtrusive-weather.pw.toml": "Modrinth-only, All Rights Reserved",
-    "shaderpacks/mello.pw.toml": "Modrinth-only, All Rights Reserved",
 }
 MR_EXCLUDED: dict[str, str] = {}
 LAYERS = {
