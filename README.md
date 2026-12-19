@@ -6,7 +6,7 @@
 
 A curated NeoForge 1.21.1 modpack (with Create) for The Block Academy CMP, built with [Packwiz](https://packwiz.infra.link/) for easy version control and distribution.
 
-**185 mods total** — see [Mod Distribution](#mod-distribution) for details.
+**184 mods total** — see [Mod Distribution](#mod-distribution) for details.
 
 ## Features
 
@@ -96,7 +96,6 @@ A curated NeoForge 1.21.1 modpack (with Create) for The Block Academy CMP, built
 - **WTHIT** - Block/entity tooltips (what am I looking at?)
 - **AppleSkin** - Food/hunger visualization
 - **Shulker Box Tooltip** / **Easy Shulker Boxes** - See and manage shulker box contents from your inventory
-- **Font Hinting Guard** - Blocks malicious fonts in resource packs (FreeType hinting bug); ours, bundled in the pack
 - **ClickThrough Plus** - Open chests through signs and item frames
 - **Overflowing Bars** - Compact health and armor bars beyond vanilla
 - **Scholar** - Two-page book editing and nicer books
@@ -336,7 +335,7 @@ These run on the server only — players don't need them installed.
 
 | Side | Mods |
 |------|------|
-| **Client-only** | Sodium, Iris and other rendering/visual/audio/UI mods, Font Hinting Guard (57) |
+| **Client-only** | Sodium, Iris and other rendering/visual/audio/UI mods (56) |
 | **Server-only** | Advanced Backups, Chunky |
 | **Both** | Everything else |
 

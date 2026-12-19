@@ -66,7 +66,6 @@ TBA is a curated modpack made for a creative multiplayer (CMP) server: build any
 * **REI**, **JourneyMap**, **WTHIT**, **AppleSkin**, **Carry On**, **Sit**, **Mouse Tweaks**, **Controlling**, **Crash Assistant**
 * **Sodium**, **Lithium**, **FerriteCore**, **ModernFix**, **C2ME**, **ImmediatelyFast**, and **Distant Horizons** for far view distances
 * **Iris** with a selection of shader packs (off by default; turn them on in Video Settings → Shader Packs)
-* **Font Hinting Guard**: our small mod that blocks malicious fonts in resource packs (a FreeType bug Mojang fixed only in 26.x)
 
 ***
 

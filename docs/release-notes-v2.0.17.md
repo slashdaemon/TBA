@@ -31,4 +31,9 @@ versions can still join and hear players on 0.46.0, but update to get the fixes.
   Shader Packs. On a Mac, pick BSL: Solas still doesn't run on macOS.
 - **Euphoria Patches 1.10.5 → 1.11.7**, the version made for Complementary r5.10.1.
 
-**Mods:** 185
+### Removed
+- **Font Hinting Guard.** The pack contains no TrueType fonts; the guard only protected against
+  fonts in resource packs you add yourself or that another server sends. It returns as SlashGuard,
+  its successor, once that is listed on CurseForge and Modrinth.
+
+**Mods:** 184
