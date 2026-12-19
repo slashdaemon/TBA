@@ -2,7 +2,7 @@
   <img src="tba_banner.png" alt="The Block Academy: TBA 2, a creative building modpack for NeoForge 1.21.1 with Create" width="100%">
 </p>
 
-# TBA (TheBlock.Academy) v2.0.16
+# TBA (TheBlock.Academy) v2.0.17
 
 A curated NeoForge 1.21.1 modpack (with Create) for The Block Academy CMP, built with [Packwiz](https://packwiz.infra.link/) for easy version control and distribution.
 

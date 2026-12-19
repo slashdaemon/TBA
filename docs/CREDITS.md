@@ -212,10 +212,10 @@ Many mod creators accept donations to support their work. Consider supporting yo
 
 | Mod | Author(s) | Version | Donate |
 |-----|-----------|---------|--------|
-| [Core Curriculum](https://www.curseforge.com/projects/1430194) | Slash | 0.2.5 | - |
+| [Core Curriculum](https://www.curseforge.com/projects/1430194) | Slash | 0.2.6 | - |
 | [Flan](https://modrinth.com/mod/flan) | flemmli97 | 1.12.8 | [PayPal](https://www.paypal.com/donate/?hosted_button_id=2PNHRS9X7YCDS), [Ko-fi](https://ko-fi.com/flemmli97), [Patreon](https://www.patreon.com/flemmli97) |
 | [spark](https://www.curseforge.com/minecraft/mc-mods/spark) | lucko | 1.10.124 | - |
-| [StreamCraft Live](https://www.curseforge.com/minecraft/mc-mods/streamcraft-live) | Slash | 0.43.1 | - |
+| [StreamCraft Live](https://www.curseforge.com/minecraft/mc-mods/streamcraft-live) | Slash | 0.46.0 | - |
 
 ---
 
@@ -237,7 +237,7 @@ Many mod creators accept donations to support their work. Consider supporting yo
 |-----|-----------|---------|--------|
 | [Better Clouds](https://www.curseforge.com/minecraft/mc-mods/better-clouds) | Qendolin | 1.13.11 | - |
 | [Distant Horizons: A Level of Detail mod](https://www.curseforge.com/minecraft/mc-mods/distant-horizons) | jeseibel | 3.3.3 | [Ko-fi](https://ko-fi.com/distanthorizons) |
-| [Euphoria Patches](https://www.curseforge.com/minecraft/mc-mods/euphoria-patches) | SpacEagle17 | 1.10.5 | - |
+| [Euphoria Patches](https://www.curseforge.com/minecraft/mc-mods/euphoria-patches) | SpacEagle17 | 1.11.7 | - |
 | [LambDynamicLights](https://www.curseforge.com/minecraft/mc-mods/lambdynamiclights) | LambdAurora | 4.8.11 | - |
 | [Polytone](https://www.curseforge.com/minecraft/mc-mods/polytone) | MehVahdJukaar | 5.3.8 | - |
 | [Serene Seasons](https://www.curseforge.com/minecraft/mc-mods/serene-seasons) | TheAdubbz, Forstride | 10.1.0.3 | - |

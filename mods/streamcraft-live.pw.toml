@@ -1,13 +1,13 @@
 name = "StreamCraft Live"
-filename = "streamcraft-0.43.1-mc1.21.1-neoforge.jar"
+filename = "streamcraft-0.46.0-mc1.21.1-neoforge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "49205bcc53bb384307ffeace941f580d316d4818"
+hash = "c459f518c242bdd572305c7c191d5ebd60fa3740"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10204265
+file-id = 10404721
 project-id = 1451729

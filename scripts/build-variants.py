@@ -271,6 +271,16 @@ STREAMCRAFT_REGISTRY: dict[str, dict[str, StreamCraftFile]] = {
     },
     # 0.43.1 (TBA 2.0.16): on both stores. CurseForge stores the jar as streamcraft-0.43.1-mc1.21.1-
     # neoforge.jar (it turns "+" into "-"); same bytes as Modrinth's (sha1 checked 2026-12-10).
+    "0.46.0+mc1.21.1-neoforge": {
+        UNIVERSAL: StreamCraftFile(
+            filename="streamcraft-0.46.0-mc1.21.1-neoforge.jar",
+            sha1="c459f518c242bdd572305c7c191d5ebd60fa3740",
+            cf_file_id=10404721,
+            mr_url=f"{MR_SC_BASE}/CgbvuOgX/streamcraft-0.46.0%2Bmc1.21.1-neoforge.jar",
+            mr_filename="streamcraft-0.46.0+mc1.21.1-neoforge.jar",
+            mr_sha512="95e9a3d3ad68b8b30a180bb096822085e4a4665fbf6c72ae3984021e83a722c7044cd9bbc35d9b83980bf5c71b5dbb5eb1c2dbaf9cb8ded04a65ca02cbfd6c00",
+        ),
+    },
     "0.43.1+mc1.21.1-neoforge": {
         UNIVERSAL: StreamCraftFile(
             filename="streamcraft-0.43.1-mc1.21.1-neoforge.jar",

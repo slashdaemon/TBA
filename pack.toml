@@ -1,12 +1,12 @@
 name = "TBA"
 author = "Slash"
-version = "2.0.16"
+version = "2.0.17"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "3473352dd9843408f7f6d73711abf4c77963e5031b69ce2bca0c992c413e63c2"
+hash = "207ebdcdd58de967b1da633e7d37fdc5ad5933a659899448a29377ca92279772"
 
 [versions]
 minecraft = "1.21.1"

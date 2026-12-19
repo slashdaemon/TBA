@@ -695,7 +695,7 @@ metafile = true
 
 [[files]]
 file = "mods/core-curriculum.pw.toml"
-hash = "83095fb174b007a943ee85e7d10c8a7d1a2868599403822804c7ae9ede62daf3"
+hash = "40414f4682f4206c65b2ac0cce31d4303522b03dd5d905803cce390f74d446b7"
 metafile = true
 
 [[files]]
@@ -800,7 +800,7 @@ metafile = true
 
 [[files]]
 file = "mods/euphoria-patches.pw.toml"
-hash = "fe36acf35fa9225261afad88f4e6e727500baa11efeac34f0e6c5a281b0d37bc"
+hash = "6879158d831508003aa960f7eb386e320ca4ac87274f230a7839aef55ef85310"
 metafile = true
 
 [[files]]
@@ -1334,7 +1334,7 @@ metafile = true
 
 [[files]]
 file = "mods/streamcraft-live.pw.toml"
-hash = "74e9c3e1b7cb9e5cb2cc2a931d92baf6db7b19036c0cd0b0897cd77bc21193d2"
+hash = "bd022a39ccd3a9c9c04491df1348b900a689e598e751e7c4d81cfe38660cb9cc"
 metafile = true
 
 [[files]]

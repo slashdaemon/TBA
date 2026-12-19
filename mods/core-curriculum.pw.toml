@@ -1,13 +1,13 @@
 name = "Core Curriculum"
-filename = "corecurriculum-0.2.5-neoforge-1.21.1.jar"
+filename = "corecurriculum-0.2.6-neoforge-1.21.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "8885474d7f46d5703132a5a1220a2cf356960433"
+hash = "eb8d616c9dc7cf9dbbb923e61169061d777dedec"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9735983
+file-id = 10430385
 project-id = 1430194
