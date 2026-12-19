@@ -396,6 +396,9 @@ CF_SOURCES = REPO_ROOT / "scripts" / "cf-sources"
 MR_SOURCES = REPO_ROOT / "scripts" / "mr-sources"
 CF_EXCLUDED = {
     "resourcepacks/unobtrusive-weather.pw.toml": "Modrinth-only, All Rights Reserved",
+    # CurseForge rejected TBA 2.0.16 for bundling it (not on its approved Non-CurseForge list).
+    # Swap the raw jar for the store-hosted SlashGuard once CurseForge and Modrinth serve it.
+    "mods/fonthintguard-1.0.0-neoforge-1.21.1.jar": "Font Hinting Guard raw jar, not on CurseForge's approved Non-CurseForge list",
 }
 MR_EXCLUDED: dict[str, str] = {}
 LAYERS = {

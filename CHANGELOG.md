@@ -41,7 +41,13 @@ versions can still join and hear players on 0.46.0, but update to get the fixes.
   Shader Packs. On a Mac, pick BSL: Solas still doesn't run on macOS.
 - **Euphoria Patches 1.10.5 → 1.11.7**, the version made for Complementary r5.10.1.
 
-**Mods:** 185
+### CurseForge app
+- **The CurseForge `.zip` leaves out Font Hinting Guard.** CurseForge rejected 2.0.16 because the
+  `.zip` bundled it, so 2.0.16 never reached the CurseForge app and 2.0.17 is TBA 2's first release
+  there. Prism, the Modrinth app and the server keep it. It returns in every build as SlashGuard,
+  its successor, once CurseForge and Modrinth host it.
+
+**Mods:** 185 (184 in the CurseForge `.zip`)
 
 
 ## [2.0.16] - 2026-12-10

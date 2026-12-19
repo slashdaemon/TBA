@@ -153,10 +153,13 @@ makes every entry a store reference in each store's own export:
   adds blocks automatically; check the log for "models could not be loaded" and extend the lists.
   Benchmark and reasoning: `docs/every-compat.md`.
 - Repo files that must not ship go in `.packwizignore` (packwiz exports untracked files too).
-- **The one deliberate exception: Font Hinting Guard** (ours, MIT, `Projects/fonthintguard`). Owner
-  decision 2026-11-25: a security mitigation, not published to either store. Its jar sits as a raw
-  file in `mods/` (no `.pw.toml`), both exports bundle it from `overrides/mods/`, and it's in
-  `ALLOWED_OVERRIDES` for both stores. To update it, replace the jar with the new GitHub release.
+- **Font Hinting Guard: Modrinth build only, until SlashGuard is on the stores.** Its jar sits as a
+  raw file in `mods/` (no `.pw.toml`); the `.mrpack` bundles it (Modrinth `ALLOWED_OVERRIDES`).
+  CurseForge rejected TBA 2.0.16 because the `.zip` bundled it (not on CurseForge's approved
+  Non-CurseForge list), so `CF_EXCLUDED` leaves it out of the `.zip` and the CurseForge gate no
+  longer allows it. Its successor SlashGuard (`Projects/SlashGuard`, CurseForge project 1886691,
+  Modrinth `slashguard`) is being published to both stores: once both serve it, `cf install` it,
+  delete the raw jar and both allowances, and drop the `CF_EXCLUDED` entry.
 
 ## Default Keybinds (`options.txt`)
 
